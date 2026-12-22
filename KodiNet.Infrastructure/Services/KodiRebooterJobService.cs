@@ -31,16 +31,16 @@ public sealed class KodiRebooterJobService(
             try
             {
                 var alive = await kodiClient.PingAsync(pi.IpAddress, pi.KodiPort, kodiUser, kodiPass, ct);
-                if (!alive) { details.Add(new(pi.Id, pi.Name, "Offline", false, "Pi unreachable")); continue; }
+                if (!alive) { details.Add(new(pi.Id, pi.Name, pi.IpAddress, "Offline", false, "Pi unreachable")); continue; }
 
                 await kodiClient.RebootAsync(pi.IpAddress, pi.KodiPort, kodiUser, kodiPass, ct);
-                details.Add(new(pi.Id, pi.Name, "Online", true, null));
+                details.Add(new(pi.Id, pi.Name, pi.IpAddress, "Online", true, null));
                 restarted++;
                 logger.LogInformation("KodiRebooter — Pi {Name} rebooted", pi.Name);
             }
             catch (Exception ex)
             {
-                details.Add(new(pi.Id, pi.Name, "Unknown", false, ex.Message));
+                details.Add(new(pi.Id, pi.Name, pi.IpAddress, "Unknown", false, ex.Message));
                 failed++;
                 logger.LogWarning(ex, "KodiRebooter — error on Pi {Name}", pi.Name);
             }

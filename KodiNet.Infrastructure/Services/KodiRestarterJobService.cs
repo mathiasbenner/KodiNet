@@ -42,7 +42,7 @@ public sealed class KodiRestarterJobService(
 
                 if (!alive)
                 {
-                    details.Add(new(pi.Id, pi.Name, "Offline", false, "Pi unreachable"));
+                    details.Add(new(pi.Id, pi.Name, pi.IpAddress, "Offline", false, "Pi unreachable"));
                     continue;
                 }
 
@@ -52,7 +52,7 @@ public sealed class KodiRestarterJobService(
 
                 if (state.IsPlaying)
                 {
-                    details.Add(new(pi.Id, pi.Name, "Playing", false, null));
+                    details.Add(new(pi.Id, pi.Name, pi.IpAddress, "Playing", false, null));
                     continue;
                 }
 
@@ -67,7 +67,7 @@ public sealed class KodiRestarterJobService(
                     pi.IpAddress, pi.KodiPort, kodiUser, kodiPass,
                     RepeatMode.All, ct);
 
-                details.Add(new(pi.Id, pi.Name, previousStatus, true, null));
+                details.Add(new(pi.Id, pi.Name, pi.IpAddress, previousStatus, true, null));
                 restarted++;
 
                 logger.LogInformation(
@@ -76,7 +76,7 @@ public sealed class KodiRestarterJobService(
             }
             catch (Exception ex)
             {
-                details.Add(new(pi.Id, pi.Name, "Unknown", false, ex.Message));
+                details.Add(new(pi.Id, pi.Name, pi.IpAddress, "Unknown", false, ex.Message));
                 failed++;
                 logger.LogWarning(ex, "CronJob — error on Pi {Name}", pi.Name);
             }

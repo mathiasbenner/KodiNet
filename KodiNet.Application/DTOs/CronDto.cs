@@ -10,6 +10,7 @@ public record CronJobResultDto(
 public record CronPiResultDto(
     int     PiId,
     string  PiName,
+    string  PiAddress,
     string  PreviousStatus,  // "Idle", "Paused", "Stopped"
     bool    Restarted,
     string? ErrorMessage);
