@@ -150,7 +150,7 @@ public sealed class KodiJsonRpcClient(IHttpClientFactory httpFactory) : IKodiCli
     public async Task PlayFolderAsync(string ip, int port, string user, string password, string folderPath, CancellationToken ct = default)
     {
         // Player.Open with a folder — Kodi creates a playlist of all contents
-        var p = new JsonObject { ["item"] = new JsonObject { ["directory"] = folderPath } };
+        var p = new JsonObject { ["item"] = new JsonObject { ["directory"] = folderPath }, ["options"] = new JsonObject { ["repeat"] = KodiInfoParser.FormatRepeatMode(RepeatMode.All) } };
         await CallAsync(ip, port, user, password, "Player.Open", p, ct);
     }
 
