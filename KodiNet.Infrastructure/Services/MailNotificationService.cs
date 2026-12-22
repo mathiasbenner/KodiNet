@@ -76,11 +76,11 @@ public sealed class MailNotificationService(
                 + $"Restarted: <b style='color:green'>{r.PisRestarted}</b> — "
                 + $"Errors: <b style='color:red'>{r.PisFailed}</b></p>");
         sb.Append("<table border='1' cellpadding='6' style='border-collapse:collapse'>");
-        sb.Append("<tr><th>Pi</th><th>Previous Status</th><th>Restarted</th><th>Remark</th></tr>");
+        sb.Append("<tr><th>Pi</th><th>Address</th><th>Previous Status</th><th>Restarted</th><th>Remark</th></tr>");
         foreach (var d in r.Details)
         {
             var icon = d.Restarted ? "✅" : (d.ErrorMessage is null ? "▶️" : "❌");
-            sb.Append($"<tr><td>{d.PiName}</td><td>{d.PreviousStatus}</td>"
+            sb.Append($"<tr><td>{d.PiName}</td><td>{d.PiAddress}</td><td>{d.PreviousStatus}</td>"
                     + $"<td>{icon}</td><td>{d.ErrorMessage ?? "—"}</td></tr>");
         }
         sb.Append("</table>");
