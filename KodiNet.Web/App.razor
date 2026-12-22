@@ -26,9 +26,9 @@
     <script>document.write('<link href="css/theme.css?version=' + Math.floor(Math.random() * 100) + '" rel="stylesheet" \/>');</script>
 
     <!-- Custom Javascript -->
-    <script src="js/autoReconnect.js"></script>
-    <script src="js/dragPanel.js"></script>
-    <script src="js/timezone.js"></script>
+    <script src="@Assets["js/autoReconnect.js"]"></script>
+    <script src="@Assets["js/dragPanel.js"]"></script>
+    <script src="@Assets["js/timezone.js"]"></script>
 
     <HeadOutlet @rendermode="new InteractiveServerRenderMode(prerender: false)" />
 </head>
@@ -36,8 +36,9 @@
     <Routes @rendermode="new InteractiveServerRenderMode(prerender: false)" />
     <div id="reconnect-modal" style="display:none;"></div>
 
-    <script src="_framework/blazor.web.js"></script>
-    <script src="_content/MudBlazor/MudBlazor.min.js?v=@(Assembly.GetAssembly(typeof(MudBlazor.AbstractLocalizationInterceptor))?.GetName().Version?.ToString())"></script>
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+    <script src="@Assets["_content/MudBlazor/MudBlazor.min.js"]"></script>
+    @*<script src="_content/MudBlazor/MudBlazor.min.js?v=@(Assembly.GetAssembly(typeof(MudBlazor.AbstractLocalizationInterceptor))?.GetName().Version?.ToString())"></script> *@
 </body>
 </html>
 

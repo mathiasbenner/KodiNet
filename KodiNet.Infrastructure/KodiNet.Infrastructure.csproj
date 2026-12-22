@@ -1,6 +1,6 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
@@ -11,20 +11,20 @@
   <ItemGroup>
     <!-- Entity Framework Core + MySQL -->
     <PackageReference Include="Cronos" Version="0.12.0" />
-    <PackageReference Include="Microsoft.AspNetCore.DataProtection.EntityFrameworkCore" Version="8.0.30" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.30" />
-  <PackageReference Include="Microsoft.Kiota.Abstractions" Version="1.22.0" />
-    <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="8.0.*" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.*">
+    <PackageReference Include="Microsoft.AspNetCore.DataProtection.EntityFrameworkCore" Version="10.0.*" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.*" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.*">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+	<PackageReference Include="Microting.EntityFrameworkCore.MySql" Version="10.0.*" />
     <!-- Microsoft Graph (SharePoint) -->
-    <PackageReference Include="Microsoft.Graph" Version="5.54.0" />
-    <PackageReference Include="Microsoft.Identity.Web" Version="4.5.0" />
+    <PackageReference Include="Microsoft.Graph" Version="6.12.0" />
+    <PackageReference Include="Microsoft.Identity.Web" Version="4.19.0" />
     <!-- SSH / SFTP -->
-    <PackageReference Include="SSH.NET" Version="2024.0.0" />
+    <PackageReference Include="SSH.NET" Version="2026.0.*" />
     <!-- Data protection pour chiffrement credentials -->
-    <PackageReference Include="Microsoft.AspNetCore.DataProtection" Version="8.0.*" />
+    <PackageReference Include="Microsoft.AspNetCore.DataProtection" Version="10.0.*" />
   </ItemGroup>
 </Project>

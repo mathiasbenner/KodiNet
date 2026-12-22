@@ -1,5 +1,6 @@
 using KodiNet.Application.Options;
 using KodiNet.Infrastructure;
+using KodiNet.Infrastructure.Data;
 using KodiNet.Web;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.AspNetCore.HttpOverrides;
@@ -66,7 +67,7 @@ app.UseForwardedHeaders(new ForwardedHeadersOptions
                      | ForwardedHeaders.XForwardedHost
 });
 app.UseHttpsRedirection();
-app.UseStaticFiles();
+app.MapStaticAssets();
 
 // ── Culture settings ───────────────────────────────────────────────────────────
 var supportedCultures = new[] { "en", "fr" };
@@ -96,7 +97,9 @@ app.UseStatusCodePagesWithRedirects("/StatusCode/{0}");
 // ── Automatic migrations at startup ───────────────────────────────────────────
 using (var scope = app.Services.CreateScope())
 {
-    var db = scope.ServiceProvider.GetRequiredService<KodiNet.Infrastructure.Data.AppDbContext>();
+    var factory = scope.ServiceProvider
+        .GetRequiredService<IDbContextFactory<AppDbContext>>();
+    using var db = factory.CreateDbContext();
     db.Database.Migrate();
 }
 
