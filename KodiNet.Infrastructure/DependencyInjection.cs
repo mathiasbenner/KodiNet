@@ -31,11 +31,6 @@ public static class DependencyInjection
             options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString),
                 mysql => mysql.EnableRetryOnFailure(3)));
 
-        // Also necessary for ASP.NET middlewares (migrations, auth) that inject
-        // AppDbContext directly without using the factory.
-        services.AddDbContext<AppDbContext>(options =>
-            options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
-
         // ── AES encryption of credentials (DataProtection API) ────────────────
         services.AddDataProtection()
             .SetApplicationName("KodiNet")
